@@ -63,4 +63,4 @@ With relative operations, you do not have to take care of offsets yourself, effe
 
 ### In short:
 
-You can work with ByteBuffers in the same way like with simple buffers by specifying offsets or use its goodness by omitting them.
+You can work with ByteBuffers in the same way like with simple buffers by specifying offsets or utilize their goodness by omitting them.
