@@ -32,4 +32,22 @@ etc.
 
 That's what `offset` and `limit` are for: Working with the same old buffer, operation by operation, all day long without the need to have extra variables to do this manually.
 
+**Plus: We can also mark offsets to jump back to them:**
+
+```js
+buffer.clear(); // offset=0, limit=0
+// buffer = |04 02 03 00 00
+buffer.writeUint8(0x05); // offset=1
+// buffer = >05<02 03 00 00
+buffer.mark(); // markedOffset=offset=1
+buffer.writeUint8(0x07); // offset=2
+// buffer = >05 07<03 00 00 --- Oops, that was wrong, let's do that again:
+buffer.reset(); // offset=markedOffset=1, markedOffset=-1
+// buffer = >05<07 03 00 00
+buffer.writeUint8(0x06); // offset=2
+// buffer = >05 06<03 00 00
+buffer.flip(); // limit=offset=1, offset=0
+// buffer = <05 06>03 00 00
+```
+
 **Next:** [Relative vs. absolute operations](./Relative-vs.-absolute-operations)
