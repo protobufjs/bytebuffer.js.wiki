@@ -46,7 +46,7 @@ buffer.reset(); // offset=markedOffset=1, markedOffset=-1
 // buffer = >05<07 03 00 00
 buffer.writeUint8(0x06); // offset=2
 // buffer = >05 06<03 00 00
-buffer.flip(); // limit=offset=1, offset=0
+buffer.flip(); // limit=offset=2, offset=0
 // buffer = <05 06>03 00 00
 ```
 
