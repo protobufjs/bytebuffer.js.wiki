@@ -28,7 +28,7 @@ This reads the bytes `offset=source.offset=0` to `limit=source.limit=3` (both no
 
 ## Absolute operations
 
-If a method is called with offset arguments begin specified, the read/write operation is absolute. This means that the ByteBuffer's `offset` will **not** be modified.
+If a method is called with offset arguments specified, the read/write operation is absolute. This means that the ByteBuffer's `offset` will **not** be modified.
 
 **Example 1:**
 ```js
