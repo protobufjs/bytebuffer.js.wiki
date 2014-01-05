@@ -16,7 +16,7 @@ buffer.writeUint8(0x01); // offset=1
 buffer.writeUint8(0x02); // offset=2
 buffer.writeUint8(0x03); // offset=3
 // buffer = >01 02 03<00 00
-buffer = buffer.flip(); // limit=offset=3, offset=0
+buffer.flip(); // limit=offset=3, offset=0
 // buffer = <01 02 03>00 00
 ```
 
