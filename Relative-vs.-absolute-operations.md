@@ -10,7 +10,7 @@ By default (offset arguments to a method have been omitted), all read/write oper
 **Simple example:**
 ```js
 var source = ByteBuffer.fromHex("010203"); // offset=0, limit=3, <01 02 03>
-source.readUint8();
+source.readUint8(); // readUint8([offset])
 // ^ This reads one byte from offset=0 and increases offset by 1, resulting in: source = 01<02 03>
 ```
 
@@ -31,7 +31,7 @@ If a method is called with offset arguments begin specified, the read/write oper
 **Simple example:**
 ```js
 var source = ByteBuffer.fromHex("010203"); // offset=0, limit=3, <01 02 03>
-source.readUint8(0();
+source.readUint8(0); // readUint8(offset)
 // ^ This reads one byte from offset=0 and does not modify the offset, resulting in:
 // source = <01 02 03>
 ```
