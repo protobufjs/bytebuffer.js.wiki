@@ -49,7 +49,7 @@ source.copy(target, 0, 0, source.limit);
 ```
 This reads 3 bytes from `offset=0` to `limit=3` (both specified) from source, not modifying its offset, and writes these to the target at `offset=0` (also specified), also not modifying its offset.
 
-**Example 3:**
+**Example 3 (mixed):**
 ```js
 // source= <01 02 03>, target = <01 02 03>
 source.copy(target, 0);
