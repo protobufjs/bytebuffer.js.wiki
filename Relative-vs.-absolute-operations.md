@@ -1,7 +1,7 @@
 ByteBuffer.js 3 utilizes exactly two different types of operations to manipulate its contents:
 
-* Relative read/write operations with *offsets arguments being omitted* and
-* Absolute read/write operations with *offsets argument being specified*
+* Relative read/write operations with *offset arguments being omitted* and
+* Absolute read/write operations with *offset argument being specified*
 
 ## Relative operations
 
