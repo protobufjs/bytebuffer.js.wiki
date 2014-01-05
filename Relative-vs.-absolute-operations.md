@@ -14,7 +14,7 @@ var source = ByteBuffer.fromHex("010203"); // offset=0, limit=3
 source.readUint8();
 // source = 01<02 03>
 ```
-This reads one byte from `offset=source.offset` (not specified) and increases offset by 1.
+This reads one byte from `offset=source.offset=0` (not specified) and increases offset by 1.
 
 **Example 2:**
 ```js
