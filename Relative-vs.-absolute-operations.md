@@ -24,7 +24,7 @@ var source = ByteBuffer.fromHex("010203"), // offset=0, limit=3
 source.copy(target);
 // source = 01 02 03|, target = 01 02 03|
 ```
-This reads the bytes `offset=source.offset=0` to `limit=source.limit=3` (both not specified) from source, increasing its offset by 3, and writes these to target at `offset=target.offset=0` (also not specified), increasing also its offset by 3.
+This reads the bytes `sourceOffset=source.offset=0` to `sourceLimit=source.limit=3` (both not specified) from source, increasing its offset by 3, and writes these to target at `targetOffset=target.offset=0` (also not specified), increasing also its offset by 3.
 
 ## Absolute operations
 
