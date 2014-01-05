@@ -1,4 +1,4 @@
-Each ByteBuffer instance wrapps an ArrayBUffer in the browser or a Buffer under node.js and remembers the contents that we are interested in through its `offset` and `limit` properties, which are both absolute indexes on the underlying backing buffer.
+Each ByteBuffer instance wrapps an ArrayBuffer in the browser or a Buffer under node.js and remembers the contents that we are interested in through its `offset` and `limit` properties, which are both absolute indexes on the underlying backing buffer.
 
 Let's say that we want to gather some bytes received over the network one by one and that we expect to receive up to 5 bytes ...
 
