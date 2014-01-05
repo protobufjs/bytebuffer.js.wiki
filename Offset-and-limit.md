@@ -11,16 +11,20 @@ var buffer = ByteBuffer.allocate(5); // offset=0, limit=0
 
 ```js
 buffer.clear(); // offset=0, limit=0
+// buffer = |00 00 00 00 00
 buffer.writeUint8(0x01); // offset=1
 buffer.writeUint8(0x02); // offset=2
 buffer.writeUint8(0x03); // offset=3
+// buffer = >01 02 03<00 00
 buffer = buffer.flip(); // limit=offset=3, offset=0
 // buffer = <01 02 03>00 00
 ```
 
 ```js
 buffer.clear(); // offset=0, limit=0
+// buffer = |00 00 00 00 00
 buffer.writeUint8(0x04); // offset=1
+// buffer = >04<00 00 00 00
 buffer.flip(); // limit=offset=1, offset=0
 // buffer = <04>02 03 00 00
 ```
