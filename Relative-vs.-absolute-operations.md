@@ -13,8 +13,7 @@ By default (offset arguments to a method have been omitted), all read/write oper
 
 var source = ByteBuffer.fromHex("010203"); // offset=0, limit=3, <01 02 03>
 source.readUint8();
-// ^ This reads one byte from offset=source.offset and increases offset by 1,
-// resulting in: source = 01<02 03>
+// ^ This reads one byte from offset=source.offset and increases offset by 1, // resulting in: source = 01<02 03>
 ```
 
 **Complex example:**
