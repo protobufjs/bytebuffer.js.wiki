@@ -44,10 +44,10 @@ This reads one byte from `offset=0` (specified) and does not modify the offset.
 var source = ByteBuffer.fromHex("010203"), // offset=0, limit=3
     target = ByteBuffer.fromHex("000000"); // offset=0, limit=3
 // source= <01 02 03>, target = <01 02 03>
-source.copy(target, 0, 0, source.limit);
+source.copy(target, 0, 0, 3);
 // source= <01 02 03>, target = <01 02 03>
 ```
-This reads 3 bytes from `offset=0` to `limit=3` (both specified) from source, not modifying its offset, and writes these to the target at `offset=0` (also specified), also not modifying its offset.
+This reads 3 bytes from `sourceOffset=0` to `sourceLimit=3` (specified) from source, not modifying its offset, and writes these to the target at `targetOffset=0` (also specified), also not modifying its offset.
 
 **Example 3 (mixed):**
 ```js
@@ -55,7 +55,7 @@ This reads 3 bytes from `offset=0` to `limit=3` (both specified) from source, no
 source.copy(target, 0);
 // source = 01 02 03|, target = <01 02 03>
 ```
-This reads the bytes `offset=source.offset=0` to `limit=source.limit=3` (not specified) from source, increasing the source's offset by 3, and writes these to target at `offset=0` (which is specified), not modifying the target's offset.
+This reads the bytes `sourceOffset=source.offset=0` to `sourceLimit=source.limit=3` (not specified) from source, increasing the source's offset by 3, and writes these to target at `targetOffset=0` (which is specified), not modifying the target's offset.
 
 ### Why is this useful?
 
