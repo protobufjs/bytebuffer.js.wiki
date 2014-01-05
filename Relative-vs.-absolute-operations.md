@@ -7,7 +7,7 @@ ByteBuffer.js 3 utilizes exactly two different ways to manipulate a ByteBuffer's
 
 By default (offset arguments have been omitted), all read/write operations are relative. This means that the ByteBuffer's `offset` will be modified according to the number of bytes affected by the performed read/write operation.
 
-**Simple example:**
+**Exampl 1e:**
 ```js
 var source = ByteBuffer.fromHex("010203"); // offset=0, limit=3
 // source = <01 02 03>
@@ -16,7 +16,7 @@ source.readUint8();
 ```
 This reads one byte from `offset=source.offset` (not specified) and increases offset by 1.
 
-**Complex example:**
+**Example 2:**
 ```js
 var source = ByteBuffer.fromHex("010203"), // offset=0, limit=3
     target = ByteBuffer.fromHex("000000"); // offset=0, limit=3
@@ -30,7 +30,7 @@ This reads the bytes `offset=source.offset=0` to `limit=source.limit=3` (both no
 
 If a method is called with offset arguments begin specified, the read/write operation is absolute. This means that the ByteBuffer's `offset` will **not** be modified.
 
-**Simple example:**
+**Example 1:**
 ```js
 var source = ByteBuffer.fromHex("010203"); // offset=0, limit=3
 // source = <01 02 03>
@@ -39,7 +39,7 @@ source.readUint8(0);
 ```
 This reads one byte from `offset=0` (specified) and does not modify the offset.
 
-**Complex examples:**
+**Example 2:**
 ```js
 var source = ByteBuffer.fromHex("010203"), // offset=0, limit=3
     target = ByteBuffer.fromHex("000000"); // offset=0, limit=3
@@ -49,6 +49,7 @@ source.copy(target, 0, 0, source.limit);
 ```
 This reads 3 bytes from `offset=0` to `limit=3` (both specified) from source, not modifying its offset, and writes these to the target at `offset=0` (also specified), also not modifying its offset.
 
+**Example 3:**
 ```js
 // source= <01 02 03>, target = <01 02 03>
 source.copy(target, 0);
