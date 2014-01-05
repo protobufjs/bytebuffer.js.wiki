@@ -60,3 +60,7 @@ This reads the bytes `sourceOffset=source.offset=0` to `sourceLimit=source.limit
 ### Why is this useful?
 
 With relative operations, you do not have to take care of offsets yourself, effecticely saving you one variable to manage and giving you a clean way to work with the contents step by step. This is especially useful when working with different string encodings or varints, as the resulting number of bytes read or written is variable.
+
+### In short:
+
+You can work with ByteBuffers in the same way like with simple buffers by specifying offsets or use its goodness by omitting them.
