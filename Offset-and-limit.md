@@ -28,4 +28,4 @@ etc.
 
 That's what `offset` and `limit` are for: Working with the same old buffer, operation by operation, all day long without the need to have extra variables to do this manually.
 
-Next: [Relative vs. absolute operations](./Relative-vs.-absolute-operations)
+**Next:** [Relative vs. absolute operations](./Relative-vs.-absolute-operations)
