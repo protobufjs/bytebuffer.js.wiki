@@ -4,51 +4,51 @@ The swiss army knife for binary data in JavaScript.
 
 ---
 
-#### &lt;static&gt; BIG_ENDIAN : boolean
+#### &lt;static&gt; BIG_ENDIAN : *boolean*
 
 Big endian constant that can be used instead of its boolean value. Evaluates to `false`.
 
-#### &lt;static&gt; DEFAULT_CAPACITY : number
+#### &lt;static&gt; DEFAULT_CAPACITY : *number*
 
 Default initial capacity of `16`.
 
-#### &lt;static&gt; DEFAULT_ENDIAN : boolean
+#### &lt;static&gt; DEFAULT_ENDIAN : *boolean*
 
 Default endianess of `false` for big endian.
 
-#### &lt;static&gt; DEFAULT_NOASSERT : boolean
+#### &lt;static&gt; DEFAULT_NOASSERT : *boolean*
 
 Default no assertions flag of `false`.
 
-#### &lt;static&gt; LITTLE_ENDIAN : boolean
+#### &lt;static&gt; LITTLE_ENDIAN : *boolean*
 
 Little endian constant that can be used instead of its boolean value. Evaluates to `true`.
 
-#### &lt;static&gt; Long : !Long
+#### &lt;static&gt; Long : *!Long*
 
 A `Long` class for representing a 64-bit two's-complement integer value.
 
-#### &lt;static&gt; MAX_VARINT32_BYTES : number
+#### &lt;static&gt; MAX_VARINT32_BYTES : *number*
 
 Maximum number of bytes required to store a 32bit base 128 variable-length integer.
 
-#### &lt;static&gt; MAX_VARINT64_BYTES : number
+#### &lt;static&gt; MAX_VARINT64_BYTES : *number*
 
 Maximum number of bytes required to store a 64bit base 128 variable-length integer.
 
-#### &lt;static&gt; METRICS_BYTES : number
+#### &lt;static&gt; METRICS_BYTES : *number*
 
 Metrics representing number of bytes. Evaluates to `2`.
 
-#### &lt;static&gt; METRICS_CHARS : number
+#### &lt;static&gt; METRICS_CHARS : *number*
 
 Metrics representing number of UTF8 characters. Evaluates to `1`.
 
-#### &lt;static&gt; VERSION : string
+#### &lt;static&gt; VERSION : *string*
 
 ByteBuffer version.
 
-#### &lt;static&gt; memcpy : ?function(!(!Buffer|ArrayBuffer|Uint8Array), (number|(Buffer|ArrayBuffer)), ((Buffer|ArrayBuffer|Uint8Array)|number)=, number=, number=):number
+#### &lt;static&gt; memcpy : *?function(!(!Buffer &#124; ArrayBuffer &#124; Uint8Array), (number &#124; (Buffer &#124; ArrayBuffer)), ((Buffer &#124; ArrayBuffer &#124; Uint8Array) &#124; number)=, number=, number=):number*
 
 node-memcpy. This is an optional binding dependency and may not be present.
 
@@ -124,7 +124,7 @@ Concatenates multiple ByteBuffers into one.
 
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
-|buffers        |*!Array.<(!ByteBuffer &#124; !Buffer|!ArrayBuffer|!Uint8Array|string)>*|Buffers to concatenate 
+|buffers        |*!Array.&lt;(!ByteBuffer &#124; !Buffer &#124; !ArrayBuffer &#124; !Uint8Array &#124; string)&gt;*|Buffers to concatenate 
 |encoding       |*string &#124; boolean*|String encoding if `buffers` contains a string ("base64", "hex", "binary", defaults to "utf8") 
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_ENDIAN](). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
@@ -209,7 +209,7 @@ Wraps a buffer or a string. Sets the allocated ByteBuffer's [ByteBuffer#offset](
 
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
-|buffer         |*!ByteBuffer &#124; !Buffer|!ArrayBuffer|!Uint8Array|string*|Anything that can be wrapped 
+|buffer         |*!ByteBuffer &#124; !Buffer &#124; !ArrayBuffer &#124; !Uint8Array &#124; string*|Anything that can be wrapped 
 |encoding       |*string &#124; boolean*|String encoding if `buffer` is a string ("base64", "hex", "binary", defaults to "utf8") 
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
@@ -263,27 +263,27 @@ Constructs a new ByteBuffer.
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 
-#### buffer : !Buffer
+#### buffer : *!Buffer*
 
 Backing buffer.
 
-#### limit : number
+#### limit : *number*
 
 Absolute limit of the contained data. Set to the backing buffer's capacity upon allocation.
 
-#### littleEndian : boolean
+#### littleEndian : *boolean*
 
 Whether to use little endian byte order, defaults to `false` for big endian.
 
-#### markedOffset : number
+#### markedOffset : *number*
 
 Marked offset.
 
-#### noAssert : boolean
+#### noAssert : *boolean*
 
 Whether to skip assertions of offsets and values, defaults to `false`.
 
-#### offset : number
+#### offset : *number*
 
 Absolute read/write offset.
 
@@ -312,7 +312,7 @@ data's length.
 
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
-|source         |*!ByteBuffer &#124; !Buffer|!ArrayBuffer|!Uint8Array|string*|Data to append. If `source` is a ByteBuffer, its offsets will be modified according to the performed read operation. 
+|source         |*!ByteBuffer &#124; !Buffer &#124; !ArrayBuffer &#124; !Uint8Array &#124; string*|Data to append. If `source` is a ByteBuffer, its offsets will be modified according to the performed read operation. 
 |encoding       |*string &#124; number*|Encoding if `data` is a string ("base64", "hex", "binary", defaults to "utf8") 
 |offset         |*number*       |Offset to append at. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |@returns       |*!ByteBuffer*  |this 
@@ -459,7 +459,7 @@ will be resized and its contents moved accordingly.
 
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
-|source         |*!ByteBuffer &#124; string|!Buffer*|Data to prepend. If `source` is a ByteBuffer, its offset will be modified according to the performed read operation. 
+|source         |*!ByteBuffer &#124; string &#124; !Buffer*|Data to prepend. If `source` is a ByteBuffer, its offset will be modified according to the performed read operation. 
 |encoding       |*string &#124; number*|Encoding if `data` is a string ("base64", "hex", "binary", defaults to "utf8") 
 |offset         |*number*       |Offset to prepend at. Will use and decrease [ByteBuffer#offset]() by the number of bytes prepended if omitted. 
 |@returns       |*!ByteBuffer*  |this 
@@ -814,7 +814,7 @@ ByteBuffer if `offset > limit` but the actual offsets remain untouched.
 |forceCopy      |*boolean*      |If `true` returns a copy, otherwise returns a view referencing the same memory if possible. Defaults to `false` 
 |@returns       |*!Buffer*      |Contents as a Buffer 
 
-#### toDebug(columns=) → *string &#124; !Array.<string>*
+#### toDebug(columns=) → *string &#124; !Array.&lt;string&gt;*
 
 Encodes this ByteBuffer to a hex encoded string with marked offsets. Offset symbols are:
 * `<` : offset,
@@ -828,7 +828,7 @@ Encodes this ByteBuffer to a hex encoded string with marked offsets. Offset symb
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |columns        |*boolean*      |If `true` returns two columns hex + ascii, defaults to `false` 
-|@returns       |*string &#124; !Array.<string>*|Debug string or array of lines if `asArray = true` 
+|@returns       |*string &#124; !Array.&lt;string&gt;*|Debug string or array of lines if `asArray = true` 
 
 #### toHex(begin=, end=) → *string*
 
