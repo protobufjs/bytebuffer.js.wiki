@@ -1,6 +1,18 @@
-## Class ByteBuffer
+### Class ByteBuffer
 
 The swiss army knife for binary data in JavaScript.
+
+---
+
+#### new ByteBuffer(capacity=, littleEndian=, noAssert=)
+
+Constructs a new ByteBuffer.
+
+|Parameter      |Type           |Description  
+|---------------|---------------|-------------
+|capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebuffer.default_capacity). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
 
 ---
 
@@ -304,16 +316,6 @@ Zigzag encodes a signed 64bit integer so that it can be effectively used with va
 |**@returns**   |*!Long*        |Unsigned zigzag encoded long 
 
 ---
-
-### new ByteBuffer(capacity=, littleEndian=, noAssert=)
-
-Constructs a new ByteBuffer.
-
-|Parameter      |Type           |Description  
-|---------------|---------------|-------------
-|capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebuffer.default_capacity). 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
 
 #### ByteBuffer#buffer
 
