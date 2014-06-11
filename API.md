@@ -2,12 +2,7 @@
 
 The swiss army knife for binary data in JavaScript.
 
-* [Static members](#bytebuffer-static-members)
-* [Instance members and constructor](#bytebuffer-instance-members)
-
 ---
-
-### *ByteBuffer static members*
 
 #### ByteBuffer.BIG_ENDIAN
 
@@ -319,8 +314,6 @@ Constructs a new ByteBuffer.
 |capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebuffer.default_capacity). 
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
-
-### *ByteBuffer instance members*
 
 #### ByteBuffer#buffer
 
