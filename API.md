@@ -1,9 +1,3 @@
-## Class ByteBuffer
-
-The swiss army knife for binary data in JavaScript.
-
----
-
 #### ByteBuffer.BIG_ENDIAN
 
 Big endian constant that can be used instead of its boolean value. Evaluates to `false`.
