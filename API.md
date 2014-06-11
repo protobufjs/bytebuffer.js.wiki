@@ -4,50 +4,105 @@ The swiss army knife for binary data in JavaScript.
 
 ---
 
-#### ByteBuffer.BIG_ENDIAN : *boolean*
+#### ByteBuffer.BIG_ENDIAN
 
 Big endian constant that can be used instead of its boolean value. Evaluates to `false`.
 
-#### ByteBuffer.DEFAULT_CAPACITY : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*boolean*      |
+|**Access**     |public const   |
+
+#### ByteBuffer.DEFAULT_CAPACITY
 
 Default initial capacity of `16`.
 
-#### ByteBuffer.DEFAULT_ENDIAN : *boolean*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public         |
+
+#### ByteBuffer.DEFAULT_ENDIAN
 
 Default endianess of `false` for big endian.
 
-#### ByteBuffer.DEFAULT_NOASSERT : *boolean*
+|               |               |
+|---------------|---------------|
+|**Type**       |*boolean*      |
+|**Access**     |public         |
+
+#### ByteBuffer.DEFAULT_NOASSERT
 
 Default no assertions flag of `false`.
 
-#### ByteBuffer.LITTLE_ENDIAN : *boolean*
+|               |               |
+|---------------|---------------|
+|**Type**       |*boolean*      |
+|**Access**     |public         |
+
+#### ByteBuffer.LITTLE_ENDIAN
 
 Little endian constant that can be used instead of its boolean value. Evaluates to `true`.
 
-#### ByteBuffer.Long : *Long*
+|               |               |
+|---------------|---------------|
+|**Type**       |*boolean*      |
+|**Access**     |public const   |
+
+#### ByteBuffer.Long
 
 A `Long` class for representing a 64-bit two's-complement integer value. May be `null` if Long.js has not been loaded
 and int64 support is not available.
 
-#### ByteBuffer.MAX_VARINT32_BYTES : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*Long*         |
+|**Access**     |public const   |
+
+#### ByteBuffer.MAX_VARINT32_BYTES
 
 Maximum number of bytes required to store a 32bit base 128 variable-length integer.
 
-#### ByteBuffer.MAX_VARINT64_BYTES : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public const   |
+
+#### ByteBuffer.MAX_VARINT64_BYTES
 
 Maximum number of bytes required to store a 64bit base 128 variable-length integer.
 
-#### ByteBuffer.METRICS_BYTES : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public const   |
+
+#### ByteBuffer.METRICS_BYTES
 
 Metrics representing number of bytes. Evaluates to `2`.
 
-#### ByteBuffer.METRICS_CHARS : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public const   |
+
+#### ByteBuffer.METRICS_CHARS
 
 Metrics representing number of UTF8 characters. Evaluates to `1`.
 
-#### ByteBuffer.VERSION : *string*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public const   |
+
+#### ByteBuffer.VERSION
 
 ByteBuffer version.
+
+|               |               |
+|---------------|---------------|
+|**Type**       |*string*       |
+|**Access**     |public const   |
 
 #### ByteBuffer.allocate(capacity=, littleEndian=, noAssert=)
 
@@ -260,33 +315,68 @@ Constructs a new ByteBuffer.
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 
-#### ByteBuffer#buffer : *!ArrayBuffer*
+#### ByteBuffer#buffer
 
 Backing buffer.
 
-#### ByteBuffer#limit : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*!ArrayBuffer* |
+|**Access**     |public         |
+
+#### ByteBuffer#limit
 
 Absolute limit of the contained data. Set to the backing buffer's capacity upon allocation.
 
-#### ByteBuffer#littleEndian : *boolean*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public         |
+
+#### ByteBuffer#littleEndian
 
 Whether to use little endian byte order, defaults to `false` for big endian.
 
-#### ByteBuffer#markedOffset : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*boolean*      |
+|**Access**     |public         |
+
+#### ByteBuffer#markedOffset
 
 Marked offset.
 
-#### ByteBuffer#noAssert : *boolean*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public         |
+
+#### ByteBuffer#noAssert
 
 Whether to skip assertions of offsets and values, defaults to `false`.
 
-#### ByteBuffer#offset : *number*
+|               |               |
+|---------------|---------------|
+|**Type**       |*boolean*      |
+|**Access**     |public         |
+
+#### ByteBuffer#offset
 
 Absolute read/write offset.
 
-#### ByteBuffer#view : *DataView*
+|               |               |
+|---------------|---------------|
+|**Type**       |*number*       |
+|**Access**     |public         |
+
+#### ByteBuffer#view
 
 Data view to manipulate the backing buffer. Becomes `null` if the backing buffer has a capacity of `0`.
+
+|               |               |
+|---------------|---------------|
+|**Type**       |*DataView*     |
+|**Access**     |public         |
 
 #### ByteBuffer#BE(bigEndian=)
 
