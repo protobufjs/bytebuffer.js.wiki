@@ -10,9 +10,9 @@ Constructs a new ByteBuffer.
 
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
-|capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebuffer.default_capacity). 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebufferdefault_capacity). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 
 ---
 
@@ -122,9 +122,9 @@ Allocates a new ByteBuffer backed by a buffer of the specified capacity.
 
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
-|capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebuffer.default_capacity). 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|capacity       |*number*       |Initial capacity. Defaults to [ByteBuffer.DEFAULT_CAPACITY](#bytebufferdefault_capacity). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |
 
 #### ByteBuffer.atob(b64)
@@ -171,7 +171,7 @@ Calculates the actual number of bytes required to store a 32bit base 128 variabl
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |value          |*number*       |Value to encode 
-|**@returns**   |*number*       |Number of bytes required. Capped to [ByteBuffer.MAX_VARINT32_BYTES](#bytebuffer.max_varint32_bytes) 
+|**@returns**   |*number*       |Number of bytes required. Capped to [ByteBuffer.MAX_VARINT32_BYTES](#bytebuffermax_varint32_bytes) 
 
 #### ByteBuffer.calculateVarint64(value)
 
@@ -180,7 +180,7 @@ Calculates the actual number of bytes required to store a 64bit base 128 variabl
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |value          |*number &#124; !Long*|Value to encode 
-|**@returns**   |*number*       |Number of bytes required. Capped to [ByteBuffer.MAX_VARINT64_BYTES](#bytebuffer.max_varint64_bytes) 
+|**@returns**   |*number*       |Number of bytes required. Capped to [ByteBuffer.MAX_VARINT64_BYTES](#bytebuffermax_varint64_bytes) 
 
 #### ByteBuffer.concat(buffers, encoding=, littleEndian=, noAssert=)
 
@@ -190,8 +190,8 @@ Concatenates multiple ByteBuffers into one.
 |---------------|---------------|-------------
 |buffers        |*!Array.&lt;(!ByteBuffer &#124; !ArrayBuffer &#124; !Uint8Array &#124; string)&gt;*|Buffers to concatenate 
 |encoding       |*string &#124; boolean*|String encoding if `buffers` contains a string ("base64", "hex", "binary", defaults to "utf8") 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |Concatenated ByteBuffer 
 
 #### ByteBuffer.fromBase64(str, littleEndian=, noAssert=)
@@ -201,8 +201,8 @@ Decodes a base64 encoded string to a ByteBuffer.
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |str            |*string*       |String to decode 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
 #### ByteBuffer.fromBinary(str, littleEndian=, noAssert=)
@@ -212,8 +212,8 @@ Decodes a binary encoded string, that is using only characters 0x00-0xFF as byte
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |str            |*string*       |String to decode 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
 #### ByteBuffer.fromDebug(str, littleEndian=, noAssert=)
@@ -223,8 +223,8 @@ Decodes a hex encoded string with marked offsets to a ByteBuffer.
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |str            |*string*       |Debug string to decode (not be generated with `columns = true`) 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
 #### ByteBuffer.fromHex(str, littleEndian=, noAssert=)
@@ -234,8 +234,8 @@ Decodes a hex encoded string to a ByteBuffer.
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |str            |*string*       |String to decode 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
 #### ByteBuffer.fromUTF8(str, littleEndian=, noAssert=)
@@ -245,8 +245,8 @@ Decodes an UTF8 encoded string to a ByteBuffer.
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |str            |*string*       |String to decode 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
 #### ByteBuffer.isByteBuffer(bb)
@@ -275,8 +275,8 @@ Wraps a buffer or a string. Sets the allocated ByteBuffer's [ByteBuffer#offset](
 |---------------|---------------|-------------
 |buffer         |*!ByteBuffer &#124; !ArrayBuffer &#124; !Uint8Array &#124; string*|Anything that can be wrapped 
 |encoding       |*string &#124; boolean*|String encoding if `buffer` is a string ("base64", "hex", "binary", defaults to "utf8") 
-|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
-|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
+|littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebufferdefault_endian). 
+|noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebufferdefault_noassert). 
 |**@returns**   |*!ByteBuffer*  |A ByteBuffer wrapping `buffer` 
 
 #### ByteBuffer.zigZagDecode32(n)
@@ -711,7 +711,7 @@ Reads an UTF8 encoded string. This is an alias of [ByteBuffer#readUTF8String](#b
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |length         |*number*       |Number of characters or bytes to read 
-|metrics        |*number*       |Metrics specifying what `n` is meant to count. Defaults to [ByteBuffer.METRICS_CHARS](#bytebuffer.metrics_chars). 
+|metrics        |*number*       |Metrics specifying what `n` is meant to count. Defaults to [ByteBuffer.METRICS_CHARS](#bytebuffermetrics_chars). 
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset](#bytebufferoffset) by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
@@ -722,7 +722,7 @@ Reads an UTF8 encoded string.
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |length         |*number*       |Number of characters or bytes to read 
-|metrics        |*number*       |Metrics specifying what `n` is meant to count. Defaults to [ByteBuffer.METRICS_CHARS](#bytebuffer.metrics_chars). 
+|metrics        |*number*       |Metrics specifying what `n` is meant to count. Defaults to [ByteBuffer.METRICS_CHARS](#bytebuffermetrics_chars). 
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset](#bytebufferoffset) by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
