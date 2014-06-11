@@ -4,52 +4,52 @@ The swiss army knife for binary data in JavaScript.
 
 ---
 
-#### &lt;static&gt; BIG_ENDIAN : *boolean*
+#### ByteBuffer.BIG_ENDIAN : *boolean*
 
 Big endian constant that can be used instead of its boolean value. Evaluates to `false`.
 
-#### &lt;static&gt; DEFAULT_CAPACITY : *number*
+#### ByteBuffer.DEFAULT_CAPACITY : *number*
 
 Default initial capacity of `16`.
 
-#### &lt;static&gt; DEFAULT_ENDIAN : *boolean*
+#### ByteBuffer.DEFAULT_ENDIAN : *boolean*
 
 Default endianess of `false` for big endian.
 
-#### &lt;static&gt; DEFAULT_NOASSERT : *boolean*
+#### ByteBuffer.DEFAULT_NOASSERT : *boolean*
 
 Default no assertions flag of `false`.
 
-#### &lt;static&gt; LITTLE_ENDIAN : *boolean*
+#### ByteBuffer.LITTLE_ENDIAN : *boolean*
 
 Little endian constant that can be used instead of its boolean value. Evaluates to `true`.
 
-#### &lt;static&gt; Long : *Long*
+#### ByteBuffer.Long : *Long*
 
 A `Long` class for representing a 64-bit two's-complement integer value. May be `null` if Long.js has not been loaded
 and int64 support is not available.
 
-#### &lt;static&gt; MAX_VARINT32_BYTES : *number*
+#### ByteBuffer.MAX_VARINT32_BYTES : *number*
 
 Maximum number of bytes required to store a 32bit base 128 variable-length integer.
 
-#### &lt;static&gt; MAX_VARINT64_BYTES : *number*
+#### ByteBuffer.MAX_VARINT64_BYTES : *number*
 
 Maximum number of bytes required to store a 64bit base 128 variable-length integer.
 
-#### &lt;static&gt; METRICS_BYTES : *number*
+#### ByteBuffer.METRICS_BYTES : *number*
 
 Metrics representing number of bytes. Evaluates to `2`.
 
-#### &lt;static&gt; METRICS_CHARS : *number*
+#### ByteBuffer.METRICS_CHARS : *number*
 
 Metrics representing number of UTF8 characters. Evaluates to `1`.
 
-#### &lt;static&gt; VERSION : *string*
+#### ByteBuffer.VERSION : *string*
 
 ByteBuffer version.
 
-#### &lt;static&gt; allocate(capacity=, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.allocate(capacity=, littleEndian=, noAssert=)
 
 Allocates a new ByteBuffer backed by a buffer of the specified capacity.
 
@@ -60,7 +60,7 @@ Allocates a new ByteBuffer backed by a buffer of the specified capacity.
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |
 
-#### &lt;static&gt; atob(b64) → *string*
+#### ByteBuffer.atob(b64)
 
 Decodes a base64 encoded string to binary like `window.atob` does.
 
@@ -69,7 +69,7 @@ Decodes a base64 encoded string to binary like `window.atob` does.
 |b64            |*string*       |Base64 encoded string 
 |**@returns**   |*string*       |Binary string 
 
-#### &lt;static&gt; btoa(str) → *string*
+#### ByteBuffer.btoa(str)
 
 Encodes a binary string to base64 like `window.btoa` does.
 
@@ -78,7 +78,7 @@ Encodes a binary string to base64 like `window.btoa` does.
 |str            |*string*       |Binary string 
 |**@returns**   |*string*       |Base64 encoded string 
 
-#### &lt;static&gt; calculateUTF8Bytes(str) → *number*
+#### ByteBuffer.calculateUTF8Bytes(str)
 
 Calculates the number of UTF8 bytes of a string.
 
@@ -87,7 +87,7 @@ Calculates the number of UTF8 bytes of a string.
 |str            |*string*       |String to calculate 
 |**@returns**   |*number*       |Number of UTF8 bytes 
 
-#### &lt;static&gt; calculateUTF8Chars(str) → *number*
+#### ByteBuffer.calculateUTF8Chars(str)
 
 Calculates the number of UTF8 characters of a string. JavaScript itself uses UTF-16, so that a string's
 `length` property does not reflect its actual UTF8 size if it contains code points larger than 0xFFFF.
@@ -97,7 +97,7 @@ Calculates the number of UTF8 characters of a string. JavaScript itself uses UTF
 |str            |*string*       |String to calculate 
 |**@returns**   |*number*       |Number of UTF8 characters 
 
-#### &lt;static&gt; calculateVarint32(value) → *number*
+#### ByteBuffer.calculateVarint32(value)
 
 Calculates the actual number of bytes required to store a 32bit base 128 variable-length integer.
 
@@ -106,7 +106,7 @@ Calculates the actual number of bytes required to store a 32bit base 128 variabl
 |value          |*number*       |Value to encode 
 |**@returns**   |*number*       |Number of bytes required. Capped to [ByteBuffer.MAX_VARINT32_BYTES]() 
 
-#### &lt;static&gt; calculateVarint64(value) → *number*
+#### ByteBuffer.calculateVarint64(value)
 
 Calculates the actual number of bytes required to store a 64bit base 128 variable-length integer.
 
@@ -115,7 +115,7 @@ Calculates the actual number of bytes required to store a 64bit base 128 variabl
 |value          |*number &#124; !Long*|Value to encode 
 |**@returns**   |*number*       |Number of bytes required. Capped to [ByteBuffer.MAX_VARINT64_BYTES]() 
 
-#### &lt;static&gt; concat(buffers, encoding=, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.concat(buffers, encoding=, littleEndian=, noAssert=)
 
 Concatenates multiple ByteBuffers into one.
 
@@ -127,7 +127,7 @@ Concatenates multiple ByteBuffers into one.
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values for the resulting ByteBuffer. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |Concatenated ByteBuffer 
 
-#### &lt;static&gt; fromBase64(str, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.fromBase64(str, littleEndian=, noAssert=)
 
 Decodes a base64 encoded string to a ByteBuffer.
 
@@ -138,7 +138,7 @@ Decodes a base64 encoded string to a ByteBuffer.
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
-#### &lt;static&gt; fromBinary(str, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.fromBinary(str, littleEndian=, noAssert=)
 
 Decodes a binary encoded string, that is using only characters 0x00-0xFF as bytes, to a ByteBuffer.
 
@@ -149,7 +149,7 @@ Decodes a binary encoded string, that is using only characters 0x00-0xFF as byte
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
-#### &lt;static&gt; fromDebug(str, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.fromDebug(str, littleEndian=, noAssert=)
 
 Decodes a hex encoded string with marked offsets to a ByteBuffer.
 
@@ -160,7 +160,7 @@ Decodes a hex encoded string with marked offsets to a ByteBuffer.
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
-#### &lt;static&gt; fromHex(str, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.fromHex(str, littleEndian=, noAssert=)
 
 Decodes a hex encoded string to a ByteBuffer.
 
@@ -171,7 +171,7 @@ Decodes a hex encoded string to a ByteBuffer.
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
-#### &lt;static&gt; fromUTF8(str, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.fromUTF8(str, littleEndian=, noAssert=)
 
 Decodes an UTF8 encoded string to a ByteBuffer.
 
@@ -182,7 +182,7 @@ Decodes an UTF8 encoded string to a ByteBuffer.
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |ByteBuffer 
 
-#### &lt;static&gt; isByteBuffer(bb) → *boolean*
+#### ByteBuffer.isByteBuffer(bb)
 
 Tests if the specified type is a ByteBuffer.
 
@@ -191,7 +191,7 @@ Tests if the specified type is a ByteBuffer.
 |bb             |***            |ByteBuffer to test 
 |**@returns**   |*boolean*      |`true` if it is a ByteBuffer, otherwise `false` 
 
-#### &lt;static&gt; type() → *Function*
+#### ByteBuffer.type()
 
 Gets the backing buffer type.
 
@@ -199,7 +199,7 @@ Gets the backing buffer type.
 |---------------|---------------|-------------
 |**@returns**   |*Function*     |`Buffer` for NB builds, `ArrayBuffer` for AB builds (classes) 
 
-#### &lt;static&gt; wrap(buffer, encoding=, littleEndian=, noAssert=) → *!ByteBuffer*
+#### ByteBuffer.wrap(buffer, encoding=, littleEndian=, noAssert=)
 
 Wraps a buffer or a string. Sets the allocated ByteBuffer's [ByteBuffer#offset]() to `0` and its
 [ByteBuffer#limit]() to the length of the wrapped data.
@@ -212,7 +212,7 @@ Wraps a buffer or a string. Sets the allocated ByteBuffer's [ByteBuffer#offset](
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 |**@returns**   |*!ByteBuffer*  |A ByteBuffer wrapping `buffer` 
 
-#### &lt;static&gt; zigZagDecode32(n) → *number*
+#### ByteBuffer.zigZagDecode32(n)
 
 Decodes a zigzag encoded signed 32bit integer.
 
@@ -221,7 +221,7 @@ Decodes a zigzag encoded signed 32bit integer.
 |n              |*number*       |Unsigned zigzag encoded 32bit integer 
 |**@returns**   |*number*       |Signed 32bit integer 
 
-#### &lt;static&gt; zigZagDecode64(value) → *!Long*
+#### ByteBuffer.zigZagDecode64(value)
 
 Decodes a zigzag encoded signed 64bit integer.
 
@@ -230,7 +230,7 @@ Decodes a zigzag encoded signed 64bit integer.
 |value          |*!Long &#124; number*|Unsigned zigzag encoded long or JavaScript number 
 |**@returns**   |*!Long*        |Signed long 
 
-#### &lt;static&gt; zigZagEncode32(n) → *number*
+#### ByteBuffer.zigZagEncode32(n)
 
 Zigzag encodes a signed 32bit integer so that it can be effectively used with varint encoding.
 
@@ -239,7 +239,7 @@ Zigzag encodes a signed 32bit integer so that it can be effectively used with va
 |n              |*number*       |Signed 32bit integer 
 |**@returns**   |*number*       |Unsigned zigzag encoded 32bit integer 
 
-#### &lt;static&gt; zigZagEncode64(value) → *!Long*
+#### ByteBuffer.zigZagEncode64(value)
 
 Zigzag encodes a signed 64bit integer so that it can be effectively used with varint encoding.
 
@@ -260,35 +260,35 @@ Constructs a new ByteBuffer.
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](). 
 
-#### buffer : *!ArrayBuffer*
+#### ByteBuffer#buffer : *!ArrayBuffer*
 
 Backing buffer.
 
-#### limit : *number*
+#### ByteBuffer#limit : *number*
 
 Absolute limit of the contained data. Set to the backing buffer's capacity upon allocation.
 
-#### littleEndian : *boolean*
+#### ByteBuffer#littleEndian : *boolean*
 
 Whether to use little endian byte order, defaults to `false` for big endian.
 
-#### markedOffset : *number*
+#### ByteBuffer#markedOffset : *number*
 
 Marked offset.
 
-#### noAssert : *boolean*
+#### ByteBuffer#noAssert : *boolean*
 
 Whether to skip assertions of offsets and values, defaults to `false`.
 
-#### offset : *number*
+#### ByteBuffer#offset : *number*
 
 Absolute read/write offset.
 
-#### view : *DataView*
+#### ByteBuffer#view : *DataView*
 
 Data view to manipulate the backing buffer. Becomes `null` if the backing buffer has a capacity of `0`.
 
-#### BE(bigEndian=) → *!ByteBuffer*
+#### ByteBuffer#BE(bigEndian=)
 
 Switches (to) big endian byte order.
 
@@ -297,7 +297,7 @@ Switches (to) big endian byte order.
 |bigEndian      |*boolean*      |Defaults to `true`, otherwise uses little endian 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### LE(littleEndian=) → *!ByteBuffer*
+#### ByteBuffer#LE(littleEndian=)
 
 Switches (to) little endian byte order.
 
@@ -306,7 +306,7 @@ Switches (to) little endian byte order.
 |littleEndian   |*boolean*      |Defaults to `true`, otherwise uses big endian 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### append(source, encoding=, offset=) → *!ByteBuffer*
+#### ByteBuffer#append(source, encoding=, offset=)
 
 Appends some data to this ByteBuffer. This will overwrite any contents behind the specified offset up to the appended
 data's length.
@@ -318,7 +318,7 @@ data's length.
 |offset         |*number*       |Offset to append at. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### appendTo(target, offset=) → *!ByteBuffer*
+#### ByteBuffer#appendTo(target, offset=)
 
 Appends this ByteBuffer's contents to another ByteBuffer. This will overwrite any contents behind the specified
 offset up to the length of this ByteBuffer's data.
@@ -329,7 +329,7 @@ offset up to the length of this ByteBuffer's data.
 |offset         |*number*       |Offset to append to. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### assert(assert) → *!ByteBuffer*
+#### ByteBuffer#assert(assert)
 
 Enables or disables assertions of argument types and offsets. Assertions are enabled by default but you can opt to
 disable them if your code already makes sure that everything is valid.
@@ -339,7 +339,7 @@ disable them if your code already makes sure that everything is valid.
 |assert         |*boolean*      |`true` to enable assertions, otherwise `false` 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### capacity() → *number*
+#### ByteBuffer#capacity()
 
 Gets the capacity of this ByteBuffer's backing buffer.
 
@@ -347,7 +347,7 @@ Gets the capacity of this ByteBuffer's backing buffer.
 |---------------|---------------|-------------
 |**@returns**   |*number*       |Capacity of the backing buffer 
 
-#### clear() → *!ByteBuffer*
+#### ByteBuffer#clear()
 
 Clears this ByteBuffer's offsets by setting [ByteBuffer#offset]() to `0` and [ByteBuffer#limit]() to the
 backing buffer's capacity. Discards [ByteBuffer#markedOffset]().
@@ -356,7 +356,7 @@ backing buffer's capacity. Discards [ByteBuffer#markedOffset]().
 |---------------|---------------|-------------
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### clone(copy=) → *!ByteBuffer*
+#### ByteBuffer#clone(copy=)
 
 Creates a cloned instance of this ByteBuffer, preset with this ByteBuffer's values for [ByteBuffer#offset](),
 [ByteBuffer#markedOffset]() and [ByteBuffer#limit]().
@@ -366,7 +366,7 @@ Creates a cloned instance of this ByteBuffer, preset with this ByteBuffer's valu
 |copy           |*boolean*      |Whether to copy the backing buffer or to return another view on the same, defaults to `false` 
 |**@returns**   |*!ByteBuffer*  |Cloned instance 
 
-#### compact(begin=, end=) → *!ByteBuffer*
+#### ByteBuffer#compact(begin=, end=)
 
 Compacts this ByteBuffer to be backed by a [ByteBuffer#buffer]() of its contents' length. Contents are the bytes
 between [ByteBuffer#offset]() and [ByteBuffer#limit](). Will set `offset = 0` and `limit = capacity` and
@@ -378,7 +378,7 @@ adapt [ByteBuffer#markedOffset]() to the same relative position if set.
 |end            |*number*       |Offset to end at, defaults to [ByteBuffer#limit]() 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### copy(begin=, end=) → *!ByteBuffer*
+#### ByteBuffer#copy(begin=, end=)
 
 Creates a copy of this ByteBuffer's contents. Contents are the bytes between [ByteBuffer#offset]() and
 [ByteBuffer#limit]().
@@ -389,7 +389,7 @@ Creates a copy of this ByteBuffer's contents. Contents are the bytes between [By
 |end            |*number*       |End offset, defaults to [ByteBuffer#limit](). 
 |**@returns**   |*!ByteBuffer*  |Copy 
 
-#### copyTo(target, targetOffset=, sourceOffset=, sourceLimit=) → *!ByteBuffer*
+#### ByteBuffer#copyTo(target, targetOffset=, sourceOffset=, sourceLimit=)
 
 Copies this ByteBuffer's contents to another ByteBuffer. Contents are the bytes between [ByteBuffer#offset]() and
 [ByteBuffer#limit]().
@@ -402,7 +402,7 @@ Copies this ByteBuffer's contents to another ByteBuffer. Contents are the bytes 
 |sourceLimit    |*number*       |Offset to end copying from, defaults to [ByteBuffer#limit]() 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### ensureCapacity(capacity) → *!ByteBuffer*
+#### ByteBuffer#ensureCapacity(capacity)
 
 Makes sure that this ByteBuffer is backed by a [ByteBuffer#buffer]() of at least the specified capacity. If the
 current capacity is exceeded, it will be doubled. If double the current capacity is less than the required capacity,
@@ -413,7 +413,7 @@ the required capacity will be used instead.
 |capacity       |*number*       |Required capacity 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### fill(value, begin=, end=) → *!ByteBuffer*
+#### ByteBuffer#fill(value, begin=, end=)
 
 Overwrites this ByteBuffer's contents with the specified value. Contents are the bytes between
 [ByteBuffer#offset]() and [ByteBuffer#limit]().
@@ -425,7 +425,7 @@ Overwrites this ByteBuffer's contents with the specified value. Contents are the
 |end            |*number*       |End offset, defaults to [ByteBuffer#limit](). 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### flip() → *!ByteBuffer*
+#### ByteBuffer#flip()
 
 Makes this ByteBuffer ready for a new sequence of write or relative read operations. Sets `limit = offset` and
 `offset = 0`. Make sure always to flip a ByteBuffer when all relative read or write operations are complete.
@@ -434,7 +434,7 @@ Makes this ByteBuffer ready for a new sequence of write or relative read operati
 |---------------|---------------|-------------
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### mark(offset=) → *!ByteBuffer*
+#### ByteBuffer#mark(offset=)
 
 Marks an offset on this ByteBuffer to be used later.
 
@@ -443,7 +443,7 @@ Marks an offset on this ByteBuffer to be used later.
 |offset         |*number*       |Offset to mark. Defaults to [ByteBuffer#offset](). 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### order(littleEndian) → *!ByteBuffer*
+#### ByteBuffer#order(littleEndian)
 
 Sets the byte order.
 
@@ -452,7 +452,7 @@ Sets the byte order.
 |littleEndian   |*boolean*      |`true` for little endian byte order, `false` for big endian 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### prepend(source, encoding=, offset=) → *!ByteBuffer*
+#### ByteBuffer#prepend(source, encoding=, offset=)
 
 Prepends some data to this ByteBuffer. This will overwrite any contents before the specified offset up to the
 prepended data's length. If there is not enough space available before the specified `offset`, the backing buffer
@@ -465,7 +465,7 @@ will be resized and its contents moved accordingly.
 |offset         |*number*       |Offset to prepend at. Will use and decrease [ByteBuffer#offset]() by the number of bytes prepended if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### prependTo(target, offset=) → *!ByteBuffer*
+#### ByteBuffer#prependTo(target, offset=)
 
 Prepends this ByteBuffer to another ByteBuffer. This will overwrite any contents before the specified offset up to the
 prepended data's length. If there is not enough space available before the specified `offset`, the backing buffer
@@ -477,7 +477,7 @@ will be resized and its contents moved accordingly.
 |offset         |*number*       |Offset to prepend at. Will use and decrease [ByteBuffer#offset]() by the number of bytes prepended if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### printDebug(out)
+#### ByteBuffer#printDebug(out)
 
 Prints debug information about this ByteBuffer's contents.
 
@@ -485,7 +485,7 @@ Prints debug information about this ByteBuffer's contents.
 |---------------|---------------|-------------
 |out            |*function(string)*|Output function to call, defaults to console.log 
 
-#### readByte(offset=) → *number*
+#### ByteBuffer#readByte(offset=)
 
 Reads an 8bit signed integer. This is an alias of [ByteBuffer#readInt8]().
 
@@ -494,7 +494,7 @@ Reads an 8bit signed integer. This is an alias of [ByteBuffer#readInt8]().
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `1` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readCString(offset=) → *string &#124; !{string: string, length: number}*
+#### ByteBuffer#readCString(offset=)
 
 Reads a NULL-terminated UTF8 encoded string. For this to work the string read must not contain any NULL characters
 itself.
@@ -504,7 +504,7 @@ itself.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
-#### readDouble(offset=) → *number*
+#### ByteBuffer#readDouble(offset=)
 
 Reads a 64bit float. This is an alias of [ByteBuffer#readFloat64]().
 
@@ -513,7 +513,7 @@ Reads a 64bit float. This is an alias of [ByteBuffer#readFloat64]().
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*number*       |
 
-#### readFloat(offset=) → *number*
+#### ByteBuffer#readFloat(offset=)
 
 Reads a 32bit float. This is an alias of [ByteBuffer#readFloat32]().
 
@@ -522,7 +522,7 @@ Reads a 32bit float. This is an alias of [ByteBuffer#readFloat32]().
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*number*       |
 
-#### readFloat32(offset=) → *number*
+#### ByteBuffer#readFloat32(offset=)
 
 Reads a 32bit float.
 
@@ -531,7 +531,7 @@ Reads a 32bit float.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*number*       |
 
-#### readFloat64(offset=) → *number*
+#### ByteBuffer#readFloat64(offset=)
 
 Reads a 64bit float.
 
@@ -540,7 +540,7 @@ Reads a 64bit float.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*number*       |
 
-#### readIString(offset=) → *string &#124; !{string: string, length: number}*
+#### ByteBuffer#readIString(offset=)
 
 Reads a length as uint32 prefixed UTF8 encoded string.
 
@@ -549,7 +549,7 @@ Reads a length as uint32 prefixed UTF8 encoded string.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
-#### readInt(offset=) → *number*
+#### ByteBuffer#readInt(offset=)
 
 Reads a 32bit signed integer. This is an alias of [ByteBuffer#readInt32]().
 
@@ -558,7 +558,7 @@ Reads a 32bit signed integer. This is an alias of [ByteBuffer#readInt32]().
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readInt16(offset=) → *number*
+#### ByteBuffer#readInt16(offset=)
 
 Reads a 16bit signed integer.
 
@@ -567,7 +567,7 @@ Reads a 16bit signed integer.
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `2` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readInt32(offset=) → *number*
+#### ByteBuffer#readInt32(offset=)
 
 Reads a 32bit signed integer.
 
@@ -576,7 +576,7 @@ Reads a 32bit signed integer.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readInt64(offset=) → *!Long*
+#### ByteBuffer#readInt64(offset=)
 
 Reads a 64bit signed integer.
 
@@ -585,7 +585,7 @@ Reads a 64bit signed integer.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!Long*        |
 
-#### readInt8(offset=) → *number*
+#### ByteBuffer#readInt8(offset=)
 
 Reads an 8bit signed integer.
 
@@ -594,7 +594,7 @@ Reads an 8bit signed integer.
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `1` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readLong(offset=) → *!Long*
+#### ByteBuffer#readLong(offset=)
 
 Reads a 64bit signed integer. This is an alias of [ByteBuffer#readInt64]().
 
@@ -603,7 +603,7 @@ Reads a 64bit signed integer. This is an alias of [ByteBuffer#readInt64]().
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!Long*        |
 
-#### readShort(offset=) → *number*
+#### ByteBuffer#readShort(offset=)
 
 Reads a 16bit signed integer. This is an alias of [ByteBuffer#readInt16]().
 
@@ -612,7 +612,7 @@ Reads a 16bit signed integer. This is an alias of [ByteBuffer#readInt16]().
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `2` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readString(length, metrics=, offset=) → *string &#124; !{string: string, length: number}*
+#### ByteBuffer#readString(length, metrics=, offset=)
 
 Reads an UTF8 encoded string. This is an alias of [ByteBuffer#readUTF8String]().
 
@@ -623,7 +623,7 @@ Reads an UTF8 encoded string. This is an alias of [ByteBuffer#readUTF8String]().
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
-#### readUTF8String(length, metrics=, offset=) → *string &#124; !{string: string, length: number}*
+#### ByteBuffer#readUTF8String(length, metrics=, offset=)
 
 Reads an UTF8 encoded string.
 
@@ -634,7 +634,7 @@ Reads an UTF8 encoded string.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
-#### readUint16(offset=) → *number*
+#### ByteBuffer#readUint16(offset=)
 
 Reads a 16bit unsigned integer.
 
@@ -643,7 +643,7 @@ Reads a 16bit unsigned integer.
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `2` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readUint32(offset=) → *number*
+#### ByteBuffer#readUint32(offset=)
 
 Reads a 32bit unsigned integer.
 
@@ -652,7 +652,7 @@ Reads a 32bit unsigned integer.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readUint64(offset=) → *!Long*
+#### ByteBuffer#readUint64(offset=)
 
 Reads a 64bit unsigned integer.
 
@@ -661,7 +661,7 @@ Reads a 64bit unsigned integer.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!Long*        |
 
-#### readUint8(offset=) → *number*
+#### ByteBuffer#readUint8(offset=)
 
 Reads an 8bit unsigned integer.
 
@@ -670,7 +670,7 @@ Reads an 8bit unsigned integer.
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset]() by `1` if omitted. 
 |**@returns**   |*number*       |Value read 
 
-#### readVString(offset=) → *string &#124; !{string: string, length: number}*
+#### ByteBuffer#readVString(offset=)
 
 Reads a length as varint32 prefixed UTF8 encoded string.
 
@@ -679,7 +679,7 @@ Reads a length as varint32 prefixed UTF8 encoded string.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*string &#124; !{string: string, length: number}*|The string read if offset is omitted, else the string read and the actual number of bytes read. 
 
-#### readVarint32(offset=) → *number &#124; !{value: number, length: number}*
+#### ByteBuffer#readVarint32(offset=)
 
 Reads a 32bit base 128 variable-length integer.
 
@@ -688,7 +688,7 @@ Reads a 32bit base 128 variable-length integer.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*number &#124; !{value: number, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
 
-#### readVarint32ZigZag(offset=) → *number &#124; !{value: number, length: number}*
+#### ByteBuffer#readVarint32ZigZag(offset=)
 
 Reads a zig-zag encoded 32bit base 128 variable-length integer.
 
@@ -697,7 +697,7 @@ Reads a zig-zag encoded 32bit base 128 variable-length integer.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*number &#124; !{value: number, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
 
-#### readVarint64(offset=) → *!Long &#124; !{value: Long, length: number}*
+#### ByteBuffer#readVarint64(offset=)
 
 Reads a 64bit base 128 variable-length integer. Requires Long.js.
 
@@ -706,7 +706,7 @@ Reads a 64bit base 128 variable-length integer. Requires Long.js.
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*!Long &#124; !{value: Long, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
 
-#### readVarint64ZigZag(offset=) → *!Long &#124; !{value: Long, length: number}*
+#### ByteBuffer#readVarint64ZigZag(offset=)
 
 Reads a zig-zag encoded 64bit base 128 variable-length integer. Requires Long.js.
 
@@ -715,7 +715,7 @@ Reads a zig-zag encoded 64bit base 128 variable-length integer. Requires Long.js
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset]() by the number of bytes read if omitted. 
 |**@returns**   |*!Long &#124; !{value: Long, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
 
-#### remaining() → *number*
+#### ByteBuffer#remaining()
 
 Gets the number of remaining readable bytes. Contents are the bytes between [ByteBuffer#offset]() and
 [ByteBuffer#limit](), so this returns `limit - offset`.
@@ -724,7 +724,7 @@ Gets the number of remaining readable bytes. Contents are the bytes between [Byt
 |---------------|---------------|-------------
 |**@returns**   |*number*       |Remaining readable bytes. May be negative if `offset > limit`. 
 
-#### reset() → *!ByteBuffer*
+#### ByteBuffer#reset()
 
 Resets this ByteBuffer's [ByteBuffer#offset](). If an offset has been marked through [ByteBuffer#mark]()
 before, `offset` will be set to [ByteBuffer#markedOffset](), which will then be discarded. If no offset has been
@@ -734,7 +734,7 @@ marked, sets `offset = 0`.
 |---------------|---------------|-------------
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### resize(capacity) → *!ByteBuffer*
+#### ByteBuffer#resize(capacity)
 
 Resizes this ByteBuffer to be backed by a buffer of at least the given capacity. Will do nothing if already that
 large or larger.
@@ -744,7 +744,7 @@ large or larger.
 |capacity       |*number*       |Capacity required 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### reverse(begin=, end=) → *!ByteBuffer*
+#### ByteBuffer#reverse(begin=, end=)
 
 Reverses this ByteBuffer's contents.
 
@@ -754,7 +754,7 @@ Reverses this ByteBuffer's contents.
 |end            |*number*       |Offset to end at, defaults to [ByteBuffer#limit]() 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### skip(length) → *!ByteBuffer*
+#### ByteBuffer#skip(length)
 
 Skips the next `length` bytes. This will just advance
 
@@ -763,7 +763,7 @@ Skips the next `length` bytes. This will just advance
 |length         |*number*       |Number of bytes to skip. May also be negative to move the offset back. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### slice(begin=, end=) → *!ByteBuffer*
+#### ByteBuffer#slice(begin=, end=)
 
 Slices this ByteBuffer by creating a cloned instance with `offset = begin` and `limit = end`.
 
@@ -773,7 +773,7 @@ Slices this ByteBuffer by creating a cloned instance with `offset = begin` and `
 |end            |*number*       |End offset, defaults to [ByteBuffer#limit](). 
 |**@returns**   |*!ByteBuffer*  |Clone of this ByteBuffer with slicing applied, backed by the same [ByteBuffer#buffer]() 
 
-#### toArrayBuffer(forceCopy=) → *!ArrayBuffer*
+#### ByteBuffer#toArrayBuffer(forceCopy=)
 
 Returns a raw buffer compacted to contain this ByteBuffer's contents. Contents are the bytes between
 [ByteBuffer#offset]() and [ByteBuffer#limit](). Will transparently [ByteBuffer#flip]() this
@@ -785,7 +785,7 @@ ByteBuffer if `offset > limit` but the actual offsets remain untouched. This is 
 |forceCopy      |*boolean*      |If `true` returns a copy, otherwise returns a view referencing the same memory. Defaults to `false` 
 |**@returns**   |*!ArrayBuffer* |Contents as an ArrayBuffer 
 
-#### toBase64(begin=, end=) → *string*
+#### ByteBuffer#toBase64(begin=, end=)
 
 Encodes this ByteBuffer's contents to a base64 encoded string.
 
@@ -795,7 +795,7 @@ Encodes this ByteBuffer's contents to a base64 encoded string.
 |end            |*number*       |Offset to end at, defaults to [ByteBuffer#limit](). 
 |**@returns**   |*string*       |Base64 encoded string 
 
-#### toBinary(begin=, end=) → *string*
+#### ByteBuffer#toBinary(begin=, end=)
 
 Encodes this ByteBuffer to a binary encoded string, that is using only characters 0x00-0xFF as bytes.
 
@@ -805,7 +805,7 @@ Encodes this ByteBuffer to a binary encoded string, that is using only character
 |end            |*number*       |Offset to end at. Defaults to [ByteBuffer#limit](). 
 |**@returns**   |*string*       |Binary encoded string 
 
-#### toBuffer(forceCopy=) → *!ArrayBuffer*
+#### ByteBuffer#toBuffer(forceCopy=)
 
 Returns a copy of the backing buffer that contains this ByteBuffer's contents. Contents are the bytes between
 [ByteBuffer#offset]() and [ByteBuffer#limit](). Will transparently [ByteBuffer#flip]() this
@@ -816,7 +816,7 @@ ByteBuffer if `offset > limit` but the actual offsets remain untouched.
 |forceCopy      |*boolean*      |If `true` returns a copy, otherwise returns a view referencing the same memory if possible. Defaults to `false` 
 |**@returns**   |*!ArrayBuffer* |Contents as an ArrayBuffer 
 
-#### toDebug(columns=) → *string &#124; !Array.&lt;string&gt;*
+#### ByteBuffer#toDebug(columns=)
 
 Encodes this ByteBuffer to a hex encoded string with marked offsets. Offset symbols are:
 * `<` : offset,
@@ -832,7 +832,7 @@ Encodes this ByteBuffer to a hex encoded string with marked offsets. Offset symb
 |columns        |*boolean*      |If `true` returns two columns hex + ascii, defaults to `false` 
 |**@returns**   |*string &#124; !Array.&lt;string&gt;*|Debug string or array of lines if `asArray = true` 
 
-#### toHex(begin=, end=) → *string*
+#### ByteBuffer#toHex(begin=, end=)
 
 Encodes this ByteBuffer's contents to a hex encoded string.
 
@@ -842,7 +842,7 @@ Encodes this ByteBuffer's contents to a hex encoded string.
 |end            |*number*       |Offset to end at. Defaults to [ByteBuffer#limit](). 
 |**@returns**   |*string*       |Hex encoded string 
 
-#### toString(encoding=) → *string*
+#### ByteBuffer#toString(encoding=)
 
 Converts the ByteBuffer's contents to a string.
 
@@ -851,7 +851,7 @@ Converts the ByteBuffer's contents to a string.
 |encoding       |*string*       |Output encoding. Returns an informative string representation if omitted but also allows direct conversion to "utf8", "hex", "base64" and "binary" encoding. "debug" returns a hex representation with highlighted offsets. 
 |**@returns**   |*string*       |String representation 
 
-#### toUTF8() → *string*
+#### ByteBuffer#toUTF8()
 
 Encodes this ByteBuffer's contents between [ByteBuffer#offset]() and [ByteBuffer#limit]() to an UTF8 encoded
 string.
@@ -860,7 +860,7 @@ string.
 |---------------|---------------|-------------
 |**@returns**   |*string*       |Hex encoded string 
 
-#### writeByte(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeByte(value, offset=)
 
 Writes an 8bit signed integer. This is an alias of [ByteBuffer#writeInt8]().
 
@@ -870,7 +870,7 @@ Writes an 8bit signed integer. This is an alias of [ByteBuffer#writeInt8]().
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset]() by `1` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeCString(str, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeCString(str, offset=)
 
 Writes a NULL-terminated UTF8 encoded string. For this to work the specified string must not contain any NULL
 characters itself.
@@ -881,7 +881,7 @@ characters itself.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by the number of bytes contained in `str` + 1 if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|this if offset is omitted, else the actual number of bytes written 
 
-#### writeDouble(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeDouble(value, offset=)
 
 Writes a 64bit float. This is an alias of [ByteBuffer#writeFloat64]().
 
@@ -891,7 +891,7 @@ Writes a 64bit float. This is an alias of [ByteBuffer#writeFloat64]().
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeFloat(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeFloat(value, offset=)
 
 Writes a 32bit float. This is an alias of [ByteBuffer#writeFloat32]().
 
@@ -901,7 +901,7 @@ Writes a 32bit float. This is an alias of [ByteBuffer#writeFloat32]().
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeFloat32(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeFloat32(value, offset=)
 
 Writes a 32bit float.
 
@@ -911,7 +911,7 @@ Writes a 32bit float.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeFloat64(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeFloat64(value, offset=)
 
 Writes a 64bit float.
 
@@ -921,7 +921,7 @@ Writes a 64bit float.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeIString(str, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeIString(str, offset=)
 
 Writes a length as uint32 prefixed UTF8 encoded string.
 
@@ -931,7 +931,7 @@ Writes a length as uint32 prefixed UTF8 encoded string.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|`this` if `offset` is omitted, else the actual number of bytes written 
 
-#### writeInt(value, offset=)
+#### ByteBuffer#writeInt(value, offset=)
 
 Writes a 32bit signed integer. This is an alias of [ByteBuffer#writeInt32]().
 
@@ -940,7 +940,7 @@ Writes a 32bit signed integer. This is an alias of [ByteBuffer#writeInt32]().
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 
-#### writeInt16(value, offset=)
+#### ByteBuffer#writeInt16(value, offset=)
 
 Writes a 16bit signed integer.
 
@@ -949,7 +949,7 @@ Writes a 16bit signed integer.
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset]() by `2` if omitted. 
 
-#### writeInt32(value, offset=)
+#### ByteBuffer#writeInt32(value, offset=)
 
 Writes a 32bit signed integer.
 
@@ -958,7 +958,7 @@ Writes a 32bit signed integer.
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 
-#### writeInt64(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeInt64(value, offset=)
 
 Writes a 64bit signed integer.
 
@@ -968,7 +968,7 @@ Writes a 64bit signed integer.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeInt8(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeInt8(value, offset=)
 
 Writes an 8bit signed integer.
 
@@ -978,7 +978,7 @@ Writes an 8bit signed integer.
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset]() by `1` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeLong(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeLong(value, offset=)
 
 Writes a 64bit signed integer. This is an alias of [ByteBuffer#writeInt64]().
 
@@ -988,7 +988,7 @@ Writes a 64bit signed integer. This is an alias of [ByteBuffer#writeInt64]().
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeShort(value, offset=)
+#### ByteBuffer#writeShort(value, offset=)
 
 Writes a 16bit signed integer. This is an alias of [ByteBuffer#writeInt16]().
 
@@ -997,7 +997,7 @@ Writes a 16bit signed integer. This is an alias of [ByteBuffer#writeInt16]().
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset]() by `2` if omitted. 
 
-#### writeString(str, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeString(str, offset=)
 
 Writes an UTF8 encoded string. This is an alias of [ByteBuffer#writeUTF8String]().
 
@@ -1007,7 +1007,7 @@ Writes an UTF8 encoded string. This is an alias of [ByteBuffer#writeUTF8String](
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|this if offset is omitted, else the actual number of bytes written. 
 
-#### writeUTF8String(str, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeUTF8String(str, offset=)
 
 Writes an UTF8 encoded string.
 
@@ -1017,7 +1017,7 @@ Writes an UTF8 encoded string.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|this if offset is omitted, else the actual number of bytes written. 
 
-#### writeUint16(value, offset=)
+#### ByteBuffer#writeUint16(value, offset=)
 
 Writes a 16bit unsigned integer.
 
@@ -1026,7 +1026,7 @@ Writes a 16bit unsigned integer.
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset]() by `2` if omitted. 
 
-#### writeUint32(value, offset=)
+#### ByteBuffer#writeUint32(value, offset=)
 
 Writes a 32bit unsigned integer.
 
@@ -1035,7 +1035,7 @@ Writes a 32bit unsigned integer.
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `4` if omitted. 
 
-#### writeUint64(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeUint64(value, offset=)
 
 Writes a 64bit unsigned integer.
 
@@ -1045,7 +1045,7 @@ Writes a 64bit unsigned integer.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by `8` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeUint8(value, offset=) → *!ByteBuffer*
+#### ByteBuffer#writeUint8(value, offset=)
 
 Writes an 8bit unsigned integer.
 
@@ -1055,7 +1055,7 @@ Writes an 8bit unsigned integer.
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset]() by `1` if omitted. 
 |**@returns**   |*!ByteBuffer*  |this 
 
-#### writeVString(str, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeVString(str, offset=)
 
 Writes a length as varint32 prefixed UTF8 encoded string.
 
@@ -1065,7 +1065,7 @@ Writes a length as varint32 prefixed UTF8 encoded string.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|`this` if `offset` is omitted, else the actual number of bytes written 
 
-#### writeVarint32(value, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeVarint32(value, offset=)
 
 Writes a 32bit base 128 variable-length integer.
 
@@ -1075,7 +1075,7 @@ Writes a 32bit base 128 variable-length integer.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|this if `offset` is omitted, else the actual number of bytes written 
 
-#### writeVarint32ZigZag(value, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeVarint32ZigZag(value, offset=)
 
 Writes a zig-zag encoded 32bit base 128 variable-length integer.
 
@@ -1085,7 +1085,7 @@ Writes a zig-zag encoded 32bit base 128 variable-length integer.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|this if `offset` is omitted, else the actual number of bytes written 
 
-#### writeVarint64(value, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeVarint64(value, offset=)
 
 Writes a 64bit base 128 variable-length integer.
 
@@ -1095,7 +1095,7 @@ Writes a 64bit base 128 variable-length integer.
 |offset         |*number*       |Offset to write to. Will use and increase [ByteBuffer#offset]() by the number of bytes written if omitted. 
 |**@returns**   |*!ByteBuffer &#124; number*|`this` if offset is omitted, else the actual number of bytes written. 
 
-#### writeVarint64ZigZag(value, offset=) → *!ByteBuffer &#124; number*
+#### ByteBuffer#writeVarint64ZigZag(value, offset=)
 
 Writes a zig-zag encoded 64bit base 128 variable-length integer.
 
