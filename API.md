@@ -320,7 +320,7 @@ Constructs a new ByteBuffer.
 |littleEndian   |*boolean*      |Whether to use little or big endian byte order. Defaults to [ByteBuffer.DEFAULT_ENDIAN](#bytebuffer.default_endian). 
 |noAssert       |*boolean*      |Whether to skip assertions of offsets and values. Defaults to [ByteBuffer.DEFAULT_NOASSERT](#bytebuffer.default_noassert). 
 
-### *ByteBufferInstance members*
+### *ByteBuffer instance members*
 
 #### ByteBuffer#buffer
 
