@@ -534,6 +534,8 @@ Marks an offset on this ByteBuffer to be used later.
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to mark. Defaults to [ByteBuffer#offset](#bytebufferoffset). 
 |**@returns**   |*!ByteBuffer*  |this 
+|**@throws**    |*TypeError*    |If `offset` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#order(littleEndian)
 
@@ -658,6 +660,8 @@ Reads a 16bit signed integer.
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset](#bytebufferoffset) by `2` if omitted. 
 |**@returns**   |*number*       |Value read 
+|**@throws**    |*TypeError*    |If `offset` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#readInt32(offset=)
 
@@ -703,6 +707,8 @@ Reads a 16bit signed integer. This is an alias of [ByteBuffer#readInt16](#bytebu
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset](#bytebufferoffset) by `2` if omitted. 
 |**@returns**   |*number*       |Value read 
+|**@throws**    |*TypeError*    |If `offset` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#readString(length, metrics=, offset=)
 
@@ -734,6 +740,8 @@ Reads a 16bit unsigned integer.
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and advance [ByteBuffer#offset](#bytebufferoffset) by `2` if omitted. 
 |**@returns**   |*number*       |Value read 
+|**@throws**    |*TypeError*    |If `offset` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#readUint32(offset=)
 
@@ -779,6 +787,7 @@ Reads a 32bit base 128 variable-length integer.
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset](#bytebufferoffset) by the number of bytes written if omitted. 
 |**@returns**   |*number &#124; !{value: number, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
+|**@throws**    |*Error*        |If it's not a valid varint 
 
 #### ByteBuffer#readVarint32ZigZag(offset=)
 
@@ -788,6 +797,7 @@ Reads a zig-zag encoded 32bit base 128 variable-length integer.
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset](#bytebufferoffset) by the number of bytes written if omitted. 
 |**@returns**   |*number &#124; !{value: number, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
+|**@throws**    |*Error*        |If it's not a valid varint 
 
 #### ByteBuffer#readVarint64(offset=)
 
@@ -797,6 +807,7 @@ Reads a 64bit base 128 variable-length integer. Requires Long.js.
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset](#bytebufferoffset) by the number of bytes read if omitted. 
 |**@returns**   |*!Long &#124; !{value: Long, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
+|**@throws**    |*Error*        |If it's not a valid varint 
 
 #### ByteBuffer#readVarint64ZigZag(offset=)
 
@@ -806,6 +817,7 @@ Reads a zig-zag encoded 64bit base 128 variable-length integer. Requires Long.js
 |---------------|---------------|-------------
 |offset         |*number*       |Offset to read from. Will use and increase [ByteBuffer#offset](#bytebufferoffset) by the number of bytes read if omitted. 
 |**@returns**   |*!Long &#124; !{value: Long, length: number}*|The value read if offset is omitted, else the value read and the actual number of bytes read. 
+|**@throws**    |*Error*        |If it's not a valid varint 
 
 #### ByteBuffer#remaining()
 
@@ -835,6 +847,8 @@ large or larger.
 |---------------|---------------|-------------
 |capacity       |*number*       |Capacity required 
 |**@returns**   |*!ByteBuffer*  |this 
+|**@throws**    |*TypeError*    |If `capacity` is not a number 
+|**@throws**    |*RangeError*   |If `capacity < 0` 
 
 #### ByteBuffer#reverse(begin=, end=)
 
@@ -896,6 +910,7 @@ Encodes this ByteBuffer to a binary encoded string, that is using only character
 |begin          |*number*       |Offset to begin at. Defaults to [ByteBuffer#offset](#bytebufferoffset). 
 |end            |*number*       |Offset to end at. Defaults to [ByteBuffer#limit](#bytebufferlimit). 
 |**@returns**   |*string*       |Binary encoded string 
+|**@throws**    |*RangeError*   |If `offset > limit` 
 
 #### ByteBuffer#toBuffer(forceCopy=)
 
@@ -942,6 +957,7 @@ Converts the ByteBuffer's contents to a string.
 |---------------|---------------|-------------
 |encoding       |*string*       |Output encoding. Returns an informative string representation if omitted but also allows direct conversion to "utf8", "hex", "base64" and "binary" encoding. "debug" returns a hex representation with highlighted offsets. 
 |**@returns**   |*string*       |String representation 
+|**@throws**    |*Error*        |If `encoding` is invalid 
 
 #### ByteBuffer#toUTF8()
 
@@ -951,6 +967,7 @@ string.
 |Parameter      |Type           |Description  
 |---------------|---------------|-------------
 |**@returns**   |*string*       |Hex encoded string 
+|**@throws**    |*RangeError*   |If `offset > limit` 
 
 #### ByteBuffer#writeByte(value, offset=)
 
@@ -1040,6 +1057,8 @@ Writes a 16bit signed integer.
 |---------------|---------------|-------------
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset](#bytebufferoffset) by `2` if omitted. 
+|**@throws**    |*TypeError*    |If `offset` or `value` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#writeInt32(value, offset=)
 
@@ -1088,6 +1107,8 @@ Writes a 16bit signed integer. This is an alias of [ByteBuffer#writeInt16](#byte
 |---------------|---------------|-------------
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset](#bytebufferoffset) by `2` if omitted. 
+|**@throws**    |*TypeError*    |If `offset` or `value` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#writeString(str, offset=)
 
@@ -1117,6 +1138,8 @@ Writes a 16bit unsigned integer.
 |---------------|---------------|-------------
 |value          |*number*       |Value to write 
 |offset         |*number*       |Offset to write to. Will use and advance [ByteBuffer#offset](#bytebufferoffset) by `2` if omitted. 
+|**@throws**    |*TypeError*    |If `offset` or `value` is not a valid number 
+|**@throws**    |*RangeError*   |If `offset` is out of bounds 
 
 #### ByteBuffer#writeUint32(value, offset=)
 
