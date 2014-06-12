@@ -20,98 +20,98 @@ Constructs a new ByteBuffer.
 
 Big endian constant that can be used instead of its boolean value. Evaluates to `false`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *boolean*      
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *boolean*       |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.DEFAULT_CAPACITY
 
 Default initial capacity of `16`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
 
 #### ByteBuffer.DEFAULT_ENDIAN
 
 Default endianess of `false` for big endian.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *boolean*      
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *boolean*       |
 
 #### ByteBuffer.DEFAULT_NOASSERT
 
 Default no assertions flag of `false`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *boolean*      
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *boolean*       |
 
 #### ByteBuffer.LITTLE_ENDIAN
 
 Little endian constant that can be used instead of its boolean value. Evaluates to `true`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *boolean*      
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *boolean*       |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.Long
 
 A `Long` class for representing a 64-bit two's-complement integer value. May be `null` if Long.js has not been loaded
 and int64 support is not available.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *Long*         
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *Long*          |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.MAX_VARINT32_BYTES
 
 Maximum number of bytes required to store a 32bit base 128 variable-length integer.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.MAX_VARINT64_BYTES
 
 Maximum number of bytes required to store a 64bit base 128 variable-length integer.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.METRICS_BYTES
 
 Metrics representing number of bytes. Evaluates to `2`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.METRICS_CHARS
 
 Metrics representing number of UTF8 characters. Evaluates to `1`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.VERSION
 
 ByteBuffer version.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *string*       
-| **@access**     | *public const* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *string*        |
+| **@access**     | *public const*  |
 
 #### ByteBuffer.allocate(capacity=, littleEndian=, noAssert=)
 
@@ -318,57 +318,57 @@ Zigzag encodes a signed 64bit integer so that it can be effectively used with va
 
 Backing buffer.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *!ArrayBuffer* 
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *!ArrayBuffer*  |
 
 #### ByteBuffer#limit
 
 Absolute limit of the contained data. Set to the backing buffer's capacity upon allocation.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
 
 #### ByteBuffer#littleEndian
 
 Whether to use little endian byte order, defaults to `false` for big endian.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *boolean*      
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *boolean*       |
 
 #### ByteBuffer#markedOffset
 
 Marked offset.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
 
 #### ByteBuffer#noAssert
 
 Whether to skip assertions of offsets and values, defaults to `false`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *boolean*      
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *boolean*       |
 
 #### ByteBuffer#offset
 
 Absolute read/write offset.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *number*       
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *number*        |
 
 #### ByteBuffer#view
 
 Data view to manipulate the backing buffer. Becomes `null` if the backing buffer has a capacity of `0`.
 
-|                 |
-|-----------------|-----------------
-| **@type**       | *DataView*     
+|                 |                 |
+|-----------------|-----------------|
+| **@type**       | *DataView*      |
 
 #### ByteBuffer#BE(bigEndian=)
 
