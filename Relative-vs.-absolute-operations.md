@@ -1,4 +1,4 @@
-ByteBuffer.js 3 utilizes exactly two different ways to manipulate a ByteBuffer's contents:
+bytebuffer.js utilizes exactly two different ways to manipulate a ByteBuffer's contents:
 
 * Relative read/write operations with *offset arguments being omitted* and
 * Absolute read/write operations with *offset argument being specified*
