@@ -1,3 +1,5 @@
+This [visualization](http://hiaust.in/buffer/#) may help you understand the API.
+
 Each ByteBuffer instance wraps an ArrayBuffer in the browser or a Buffer under node.js and remembers the contents that we are interested in through its `offset` and `limit` properties, which are both absolute indexes on the underlying backing buffer.
 
 Let's say that we want to gather some bytes received over the network one by one and that we expect to receive up to 5 bytes ...
